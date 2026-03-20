@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Ticket</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Create New Ticket</h2>
+    <form action="/tickets/new" method="POST">
+      <input type="text" name="title" placeholder="Ticket Title" required>
+
+      <textarea name="description" placeholder="Describe the issue" rows="5" required></textarea>
+
+      <select name="category" required>
+        <option value="">Select Category</option>
+        <option value="Hardware">Hardware</option>
+        <option value="Software">Software</option>
+        <option value="Network">Network</option>
+        <option value="Account Access">Account Access</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <button type="submit" class="btn">Submit Ticket</button>
+    </form>
+  </div>
+</body>
+</html>

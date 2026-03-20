@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ticket Details</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Ticket Details</h2>
+
+    <div class="card">
+      <h3><%= ticket.title %></h3>
+      <p><strong>Description:</strong> <%= ticket.description %></p>
+      <p><strong>Category:</strong> <%= ticket.category %></p>
+      <p><strong>Priority:</strong> <%= ticket.priority %></p>
+      <p><strong>Status:</strong> <%= ticket.status %></p>
+      <p><strong>Resolution Note:</strong> <%= ticket.resolutionNote || "No resolution note yet." %></p>
+      <p><strong>Created By:</strong> <%= ticket.createdBy.name %></p>
+      <p><strong>Created At:</strong> <%= ticket.createdAt.toDateString() %></p>
+    </div>
+
+    <a href="/my-tickets" class="btn">Back to My Tickets</a>
+  </div>
+</body>
+</html>

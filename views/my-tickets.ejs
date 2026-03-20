@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Tickets</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>My Tickets</h2>
+
+    <% if (tickets.length === 0) { %>
+      <p>No tickets submitted yet.</p>
+    <% } else { %>
+      <div class="card-list">
+        <% tickets.forEach(ticket => { %>
+          <div class="card">
+            <h3><%= ticket.title %></h3>
+            <p><strong>Category:</strong> <%= ticket.category %></p>
+            <p><strong>Priority:</strong> <%= ticket.priority %></p>
+            <p><strong>Status:</strong> <%= ticket.status %></p>
+            <p><strong>Created:</strong> <%= ticket.createdAt.toDateString() %></p>
+            <a href="/tickets/<%= ticket._id %>" class="btn small-btn">View Details</a>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+
+    <br>
+    <a href="/dashboard" class="btn">Back to Dashboard</a>
+  </div>
+</body>
+</html>

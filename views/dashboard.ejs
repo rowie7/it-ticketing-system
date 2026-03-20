@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, <%= user.name %></h1>
+
+    <div class="button-group">
+      <a href="/tickets/new" class="btn">Create Ticket</a>
+      <a href="/my-tickets" class="btn">My Tickets</a>
+
+      <% if (user.role === "admin") { %>
+        <a href="/admin" class="btn">Admin Dashboard</a>
+      <% } %>
+
+      <a href="/logout" class="btn logout-btn">Logout</a>
+    </div>
+  </div>
+</body>
+</html>
